@@ -1,4 +1,6 @@
 import java.util.ArrayList;
+import java.time.LocalDate;
+
 public class Main {
     void main() {
         ArrayList<Universe> universes = FileHandler.convertFromText(FileHandler.load());
@@ -14,7 +16,8 @@ public class Main {
             IO.println("6. View relationships");
             IO.println("7. Add story event");
             IO.println("8. View timeline");
-            IO.println("9. Exit");
+            IO.println("9. View character ages");
+            IO.println("10. Exit");
 
             String choice = IO.readln("Choose an option: ");
 
@@ -50,8 +53,10 @@ public class Main {
                     if (index >= 0 && index < universes.size()) {
                         String name = IO.readln("Character name: ");
                         String description = IO.readln("Character description: ");
+                        String birthDateInput = IO.readln("Character birth date (YYYY-MM-DD): ");
+                        LocalDate birthDate = LocalDate.parse(birthDateInput);
 
-                        Character character = new Character(name, description);
+                        Character character = new Character(name, description, birthDate);
                         universes.get(index).addCharacter(character);
 
                         IO.println("Character added!");
@@ -230,6 +235,25 @@ public class Main {
                 }
             }
             else if (choice.equals("9")) {
+                if (universes.isEmpty()) {
+                    IO.println("Create a universe first!");
+                }
+                else {
+                    for (Universe universe : universes) {
+                        IO.println("\nUniverse: " + universe.getName());
+
+                        for (Character character : universe.getCharacters()) {
+                            if (character.getAge() == -1) {
+                                IO.println(character.getName() + " - Birth date not recorded.");
+                            }
+                            else {
+                                IO.println(character.getName() + " - Age: " + character.getAge());
+                            }
+                        }
+                    }
+                }
+            }
+            else if (choice.equals("10")) {
                 String data = FileHandler.convertToText(universes);
                 FileHandler.save(data);
 

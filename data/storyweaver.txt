@@ -1,0 +1,5 @@
+UNIVERSE: Fantasy World
+CHARACTER: Neha|girl
+CHARACTER: Arya|girl
+RELATIONSHIP: Neha|Arya|friend
+EVENT: 2026-03-16|Neha and Arya become friends

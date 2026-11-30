@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.io.File;
 import java.io.FileReader;
 import java.io.BufferedReader;
+import java.time.LocalDate;
 
 public class FileHandler {
 
@@ -29,7 +30,7 @@ public class FileHandler {
             data += "UNIVERSE: " + universe.getName() + "\n";
 
             for (Character character : universe.getCharacters()) {
-                data += "CHARACTER: " + character.getName() + "|" + character.getDescription() + "\n";
+                data += "CHARACTER: " + character.getName() + "|" + character.getDescription() + "|" + character.getBirthDate() + "\n";
             }
 
             for (Relationship relationship : universe.getRelationships()) {
@@ -90,8 +91,16 @@ public class FileHandler {
 
                 String name = parts[0];
                 String description = parts[1];
+                LocalDate birthDate;
 
-                Character character = new Character(name, description);
+                if (parts.length == 3) {
+                    birthDate = LocalDate.parse(parts[2]);
+                }
+                else {
+                    birthDate = null;
+                }
+
+                Character character = new Character(name, description, birthDate);
                 currentUniverse.addCharacter(character);
             }
             else if (line.startsWith("RELATIONSHIP:")) {
