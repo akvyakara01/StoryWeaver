@@ -10,7 +10,9 @@ public class Main {
             IO.println("2. View universes");
             IO.println("3. Add a character");
             IO.println("4. View characters");
-            IO.println("5. Exit");
+            IO.println("5. Add a relationship");
+            IO.println("6. View relationships");
+            IO.println("7. Exit");
 
             String choice = IO.readln("Choose an option: ");
 
@@ -85,6 +87,89 @@ public class Main {
                 }
             }
             else if (choice.equals("5")) {
+                if (universes.isEmpty()) {
+                    IO.println("Create a universe first!");
+                }
+                else {
+                    for (int i = 0; i < universes.size(); i++) {
+                        IO.println((i+1) + ". " + universes.get(i).getName());
+                    }
+
+                    int index = Integer.parseInt(IO.readln("Choose a universe number: ")) - 1;
+
+                    if (index >= 0 && index < universes.size()) {
+                        Universe selected = universes.get(index);
+                        ArrayList<Character> characters = selected.getCharacters();
+
+                        if (characters.size() < 2) {
+                            IO.println("You need at least two characters!");
+                        }
+                        else {
+                            for (int i = 0; i < characters.size(); i++) {
+                                IO.println((i+1) + ". " + characters.get(i).getName());
+                            }
+
+                            String first = IO.readln("Enter the first character's name: ");
+                            String second = IO.readln("Enter the second character's name: ");
+
+                            boolean firstExists = false;
+                            boolean secondExists = false;
+
+                            for (Character character : characters) {
+                                if (character.getName().equalsIgnoreCase(first)) {
+                                    firstExists = true;
+                                }
+                                if (character.getName().equalsIgnoreCase(second)) {
+                                    secondExists = true;
+                                }
+                            }
+
+                            if (firstExists && secondExists && !first.equalsIgnoreCase(second)) {
+                                String type = IO.readln("Enter relationship type: ");
+                                Relationship relationship = new Relationship(first, second, type);
+
+                                selected.addRelationship(relationship);
+                                IO.println("Relationship added!");
+                            }
+                            else {
+                                IO.println("Invalid character names. Make sure both characters exist and are different.");
+                            }
+                        }
+                    }
+                    else {
+                        IO.println("Invalid universe number.");
+                    }
+                }
+            }
+            else if (choice.equals("6")) {
+                if (universes.isEmpty()) {
+                    IO.println("No universes created yet.");
+                }
+                else {
+                    for (int i = 0; i < universes.size(); i++) {
+                        IO.println((i+1) + ". " + universes.get(i).getName());
+                    }
+
+                    int index = Integer.parseInt(IO.readln("Choose a universe number: ")) - 1;
+
+                    if (index >= 0 && index < universes.size()) {
+                        ArrayList<Relationship> relationships = universes.get(index).getRelationships();
+
+                        if (relationships.isEmpty()) {
+                            IO.println("No relationships recorded yet.");
+                        }
+                        else {
+                            for (Relationship relationship : relationships) {
+                                IO.println(relationship.getCharacterOne() + " - " + relationship.getRelationshipType() + " - " + relationship.getCharacterTwo());
+                            }
+                        }
+                    }
+                    else {
+                        IO.println("Invalid universe number.");
+                    }
+                }
+            }
+            else if (choice.equals("7")) {
                 running = false;
                 IO.println("Goodbye!");
             }
