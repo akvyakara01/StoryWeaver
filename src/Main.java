@@ -12,7 +12,9 @@ public class Main {
             IO.println("4. View characters");
             IO.println("5. Add a relationship");
             IO.println("6. View relationships");
-            IO.println("7. Exit");
+            IO.println("7. Add story event");
+            IO.println("8. View timeline");
+            IO.println("9. Exit");
 
             String choice = IO.readln("Choose an option: ");
 
@@ -170,6 +172,67 @@ public class Main {
                 }
             }
             else if (choice.equals("7")) {
+                if (universes.isEmpty()) {
+                    IO.println("Create a universe first!");
+                }
+                else {
+                    for (int i = 0; i < universes.size(); i++) {
+                        IO.println((i+1) + ". " + universes.get(i).getName());
+                    }
+
+                    int index= Integer.parseInt(IO.readln("Choose a universe number: ")) - 1;
+
+                    if (index >= 0 && index < universes.size()) {
+                        String description = IO.readln("Describe the story event: ");
+                        String dateInput = IO.readln("Enter the event date (YYYY-MM-DD): ");
+
+                        StoryEvent event = new StoryEvent(description, java.time.LocalDate.parse(dateInput));
+
+                        universes.get(index).addEvent(event);
+                        IO.println("Story event added!");
+                    }
+                    else {
+                        IO.println("Invalid universe number.");
+                    }
+
+                }
+            }
+            else if (choice.equals("8")) {
+                if (universes.isEmpty()) {
+                    IO.println("Create a universe first!");
+                }
+                else {
+                    for (int i = 0; i < universes.size(); i++) {
+                        IO.println((i+1) + ". " + universes.get(i).getName());
+                    }
+
+                    int index = Integer.parseInt(IO.readln("Choose a universe number: ")) - 1;
+
+                    if (index >= 0 && index < universes.size()) {
+                        ArrayList<StoryEvent> events = universes.get(index).getEvents();
+
+                        if (events.isEmpty()) {
+                            IO.println("There are no events in this universe yet.");
+                        }
+                        else {
+                            events.sort((a,b) -> a.getDate().compareTo(b.getDate()));
+
+                            IO.println("Story Timeline: ");
+
+                            for (StoryEvent event : events) {
+                                IO.println(event.getDate() + " - " + event.getDescription());
+                            }
+                        }
+                    }
+                    else {
+                        IO.println("Invalid universe number.");
+                    }
+                }
+            }
+            else if (choice.equals("9")) {
+                String data = FileHandler.convertToText(universes);
+                FileHandler.save(data);
+
                 running = false;
                 IO.println("Goodbye!");
             }

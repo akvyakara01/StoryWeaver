@@ -3,11 +3,13 @@ public class Universe {
     private String name;
     private ArrayList<Character> characters;
     private ArrayList<Relationship> relationships;
+    private ArrayList<StoryEvent> events;
 
     public Universe(String name) {
         this.name = name;
         characters = new ArrayList<>();
         relationships = new ArrayList<>();
+        events = new ArrayList<>();
     }
 
     public String getName() {
@@ -28,5 +30,13 @@ public class Universe {
 
     public ArrayList<Relationship> getRelationships() {
         return relationships;
+    }
+
+    public void addEvent(StoryEvent event) {
+        events.add(event);
+    }
+
+    public ArrayList<StoryEvent> getEvents() {
+        return events;
     }
 }
