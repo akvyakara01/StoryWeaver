@@ -1,38 +1,85 @@
 # StoryWeaver
 StoryWeaver is a Java-based application designed to help writers organize and manage multiple fictional universes. It provides a centralized way to manage characters, relationships, and chronological story events while maintaining consistency throughout different fictional worlds.
 
-MVP Features:
-- Create, view, rename and delete fictional universes.
-- Add, edit, delete, and search charcter profiles.
-- Establish and manage relationships between characters.
-- Record important story events and organize them chronologically.
-- Save and load information using JSON files.
+The Problem:
+Writers managing multiple fictional universes often need to keep track of many characters, their relationships, and important events. Keeping all this information organized can become difficult as stories grow.
 
-Future Features:
-- Episode and chapter management.
-- Automatic character age calculations.
-- Family tree visualization.
-- Connections between different fictional universes.
-- Continuity checking to identify potential story inconsistencies.
+StoryWeaver addresses this problem by providing one place to store and organize fictional universe information.
+
+Features:
+- Create and view fictional universes.
+- Add and view character profiles, including names, descriptions, and birth dates.
+- Establish and view relationships between characters.
+- Record important story events
+- Organize story events chronologically using a timeline.
+- Calculate character ages automatically using their birth dates.
+- Save and load information between program sessions.
+
+How It Works:
+StoryWeaver uses Java classes to represent fictional universes, characters, relationships, and story events.
+
+Users interact with the application through a menu-driven console interface. Information is organized into universe objects, with each universe maintaining its own characters, relationships, and events.
+
+The application uses file handling to save information to data/storyweaver.txt and load it when the program starts.
+
+System Diagram:
 
 Technology Stack:
 - Language: Java
-- Libraries: Java Collections Framework, java.io, java.nio.file, java.time, Gson
-- Data Storage: JSON files
+- Libraries and APIs: Java Collections Framework, java.io, java.time
+- Data Storage: Plain-text file
 - IDE: IntelliJ IDEA
 - Version Control: Git and GitHub
 
-Project Structure:
-- src/ - Java source code
-- data/ - Saved fictional universe data
-- docs/ - Project planning documents and system diagrams
+Getting Started:
+  Prerequisites:
+  - Java Development Kit (JDK) compatible with the simplified main method and IO APIs used in the        project
+  - IntelliJ IDEA (recommended)
 
-Project Documentation:
-- Eisenhower Matrix: docs/EisenhowerMatrix.pdf
-- System Diagram: docs/SystemDiagram.pdf
+  Setup and Running:
+  1. Clone the repository: git clone https://github.com/akvyakara01/StoryWeaver.git
+  2. Open the cloned project in IntelliJ IDEA
+  3. Configure the project SDK to use a compatible JDK
+  4. Open src/Main.java
+  5. Run the Main class to start StoryWeaver
+  6. Follow the console menu to create universes and manage their information.
 
-Development Plan:
-The project will be developed through eight milestones, each building on the other. These milestones will cover initial setup, universe management, character management, relationship management, timeline functionality, data persistence, integration and testing, and final documentation.
+Your information is saved when you select the Exit option and is loaded automatically the next time the program starts.
 
-Future Goals:
-The long-term goal is to expand StoryWeaver into a more comprehensive fictional universe management tool while maintaining a simple and accessible design.
+Example Usage:
+
+_Welcome to StoryWeaver!
+
+1. Create a universe
+2. View universes
+3. Add a character
+4. View characters
+5. Add a relationship
+6. View relationships
+7. Add story event
+8. View timeline
+9. View character ages
+10. Exit
+
+Choose an option: 1
+Enter universe name: Fantasy World
+Universe Created!_
+
+When adding a character, the application collects:_
+Character name: Ria
+Character description: A college student
+Character birth date (YYYY-MM-DD): 2005-08-21
+
+Character added!_
+
+The character age feature can then calculate and display the character's current age.
+
+Tasks Completed:
+- Initial project setup
+- Universe creation and viewing
+- Character creation and viewing
+- Relationship management
+- Story event management and chronological timeline
+- File-based data persistence
+- Character age calculator
+
