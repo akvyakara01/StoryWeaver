@@ -86,12 +86,13 @@ Character added!
 
 The character age feature can then calculate and display the character's current age.
 
-## Tasks Completed:
-- Initial project setup
-- Universe creation and viewing
-- Character creation and viewing
-- Relationship management
-- Story event management and chronological timeline
-- File-based data persistence
-- Character age calculator
+## Development Roadmap:
+- [x] Initial project setup
+- [x] Universe creation and viewing
+- [x] Character creation and viewing
+- [x] Relationship management
+- [x] Story event management
+- [x] Chronological timeline
+- [x] File-based data persistence
+- [x] Character age calculator
 
