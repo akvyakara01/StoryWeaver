@@ -6,7 +6,7 @@ Writers managing multiple fictional universes often need to keep track of many c
 
 StoryWeaver addresses this problem by providing one place to store and organize fictional universe information.
 
-Features:
+## Features:
 - Create and view fictional universes.
 - Add and view character profiles, including names, descriptions, and birth dates.
 - Establish and view relationships between characters.
@@ -15,24 +15,27 @@ Features:
 - Calculate character ages automatically using their birth dates.
 - Save and load information between program sessions.
 
-How It Works:
+## How It Works:
 StoryWeaver uses Java classes to represent fictional universes, characters, relationships, and story events.
 
 Users interact with the application through a menu-driven console interface. Information is organized into universe objects, with each universe maintaining its own characters, relationships, and events.
 
 The application uses file handling to save information to data/storyweaver.txt and load it when the program starts.
 
-System Diagram:
-[StoryWeaver System Diagram] (docs/SystemDiagram.drawio)
+## System Diagram:
 
-Technology Stack:
+[StoryWeaver System Diagram](docs/SystemDiagram.drawio.png)
+
+[View Editable Diagram](docs/SystemDiagram.drawio)
+
+## Technology Stack:
 - Language: Java
 - Libraries and APIs: Java Collections Framework, java.io, java.time
 - Data Storage: Plain-text file
 - IDE: IntelliJ IDEA
 - Version Control: Git and GitHub
 
-Getting Started:
+## Getting Started:
   Prerequisites:
   - Java Development Kit (JDK) compatible with the simplified main method and IO APIs used in the        project
   - IntelliJ IDEA (recommended)
@@ -47,9 +50,12 @@ Getting Started:
 
 Your information is saved when you select the Exit option and is loaded automatically the next time the program starts.
 
-Example Usage:
+## Example Usage:
 
-_Welcome to StoryWeaver!
+### Creating a Universe
+
+```text
+Welcome to StoryWeaver!
 
 1. Create a universe
 2. View universes
@@ -64,23 +70,29 @@ _Welcome to StoryWeaver!
 
 Choose an option: 1
 Enter universe name: Fantasy World
-Universe Created!_
+Universe Created!
+```
 
-When adding a character, the application collects:_
+### Adding a Character
+
+```text
+When adding a character, the application collects:
 Character name: Ria
 Character description: A college student
 Character birth date (YYYY-MM-DD): 2005-08-21
 
-Character added!_
+Character added!
+```
 
 The character age feature can then calculate and display the character's current age.
 
-Tasks Completed:
-- Initial project setup
-- Universe creation and viewing
-- Character creation and viewing
-- Relationship management
-- Story event management and chronological timeline
-- File-based data persistence
-- Character age calculator
+## Development Roadmap:
+- [x] Initial project setup
+- [x] Universe creation and viewing
+- [x] Character creation and viewing
+- [x] Relationship management
+- [x] Story event management
+- [x] Chronological timeline
+- [x] File-based data persistence
+- [x] Character age calculator
 
