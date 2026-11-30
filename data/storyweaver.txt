@@ -1,5 +1,8 @@
 UNIVERSE: Fantasy World
-CHARACTER: Neha|girl
-CHARACTER: Arya|girl
+CHARACTER: Neha|girl|null
+CHARACTER: Arya|girl|null
 RELATIONSHIP: Neha|Arya|friend
 EVENT: 2026-03-16|Neha and Arya become friends
+UNIVERSE: MyWorld
+CHARACTER: Siya|supporting character|null
+CHARACTER: Rithika|main character|2008-09-19

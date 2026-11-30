@@ -93,7 +93,7 @@ public class FileHandler {
                 String description = parts[1];
                 LocalDate birthDate;
 
-                if (parts.length == 3) {
+                if (parts.length == 3 && !parts[2].equals("null")) {
                     birthDate = LocalDate.parse(parts[2]);
                 }
                 else {

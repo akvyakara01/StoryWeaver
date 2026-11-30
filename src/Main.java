@@ -54,7 +54,11 @@ public class Main {
                         String name = IO.readln("Character name: ");
                         String description = IO.readln("Character description: ");
                         String birthDateInput = IO.readln("Character birth date (YYYY-MM-DD): ");
-                        LocalDate birthDate = LocalDate.parse(birthDateInput);
+                        LocalDate birthDate = null;
+
+                        if (!birthDateInput.isBlank()) {
+                            birthDate = LocalDate.parse(birthDateInput);
+                        }
 
                         Character character = new Character(name, description, birthDate);
                         universes.get(index).addCharacter(character);
