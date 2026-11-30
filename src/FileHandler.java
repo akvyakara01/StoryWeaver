@@ -1,6 +1,9 @@
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.io.File;
+import java.io.FileReader;
+import java.io.BufferedReader;
 
 public class FileHandler {
 
@@ -34,10 +37,86 @@ public class FileHandler {
             }
 
             for (StoryEvent event : universe.getEvents()) {
-                data += "EVENT: " + event.getEvent() + "|" + event.getDescription() + "\n";
+                data += "EVENT: " + event.getDate() + "|" + event.getDescription() + "\n";
             }
         }
 
         return data;
+    }
+
+    public static String load() {
+        String data = "";
+
+        try {
+            File file = new File("data/storyweaver.txt");
+
+            if (!file.exists()) {
+                return data;
+            }
+
+            BufferedReader reader = new BufferedReader(new FileReader(file));
+
+            String line;
+
+            while((line = reader.readLine()) != null) {
+                data += line + "\n";
+            }
+
+            reader.close();
+        }
+        catch (IOException e) {
+            IO.println("Error loading data: " + e.getMessage());
+        }
+
+        return data;
+    }
+
+    public static ArrayList<Universe> convertFromText(String data) {
+        ArrayList<Universe> universes = new ArrayList<>();
+        Universe currentUniverse = null;
+
+        String[] lines = data.split("\n");
+
+        for (String line : lines) {
+            if (line.startsWith("UNIVERSE:")) {
+                String name = line.substring("UNIVERSE: ".length());
+
+                currentUniverse = new Universe(name);
+                universes.add(currentUniverse);
+            }
+            else if (line.startsWith("CHARACTER:")) {
+                String details = line.substring("CHARACTER: ".length());
+                String[] parts = details.split("\\|", 2);
+
+                String name = parts[0];
+                String description = parts[1];
+
+                Character character = new Character(name, description);
+                currentUniverse.addCharacter(character);
+            }
+            else if (line.startsWith("RELATIONSHIP:")) {
+                String details = line.substring("RELATIONSHIP: ".length());
+                String[] parts = details.split("\\|", 3);
+
+                String first = parts[0];
+                String second = parts[1];
+                String type = parts[2];
+
+                Relationship relationship = new Relationship(first, second, type);
+                currentUniverse.addRelationship(relationship);
+            }
+            else if (line.startsWith("EVENT: ")) {
+                String details = line.substring("EVENT: ".length());
+                String[] parts = details.split("\\|", 2);
+
+                java.time.LocalDate date = java.time.LocalDate.parse(parts[0]);
+                String description = parts[1];
+
+                StoryEvent event = new StoryEvent(description, date);
+                currentUniverse.addEvent(event);
+            }
+        }
+
+        return universes;
     }
 }

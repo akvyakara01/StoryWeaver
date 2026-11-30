@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 public class Main {
     void main() {
-        ArrayList<Universe> universes = new ArrayList<>();
+        ArrayList<Universe> universes = FileHandler.convertFromText(FileHandler.load());
         boolean running = true;
         IO.println("Welcome to StoryWeaver!");
 
