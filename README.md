@@ -52,7 +52,10 @@ Your information is saved when you select the Exit option and is loaded automati
 
 ## Example Usage:
 
-_Welcome to StoryWeaver!
+### Creating a Universe
+
+```text
+Welcome to StoryWeaver!
 
 1. Create a universe
 2. View universes
@@ -67,14 +70,19 @@ _Welcome to StoryWeaver!
 
 Choose an option: 1
 Enter universe name: Fantasy World
-Universe Created!_
+Universe Created!
+```
 
-When adding a character, the application collects:_
+### Adding a Character
+
+```text
+When adding a character, the application collects:
 Character name: Ria
 Character description: A college student
 Character birth date (YYYY-MM-DD): 2005-08-21
 
-Character added!_
+Character added!
+```
 
 The character age feature can then calculate and display the character's current age.
 
