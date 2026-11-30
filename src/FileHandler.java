@@ -87,7 +87,7 @@ public class FileHandler {
             }
             else if (line.startsWith("CHARACTER:")) {
                 String details = line.substring("CHARACTER: ".length());
-                String[] parts = details.split("\\|", 2);
+                String[] parts = details.split("\\|", 3);
 
                 String name = parts[0];
                 String description = parts[1];
