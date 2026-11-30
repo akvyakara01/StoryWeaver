@@ -23,7 +23,7 @@ Users interact with the application through a menu-driven console interface. Inf
 The application uses file handling to save information to data/storyweaver.txt and load it when the program starts.
 
 System Diagram:
-[StoryWeaver System Diagram] (docs/SystemDiagram.png)
+[StoryWeaver System Diagram] (docs/SystemDiagram.drawio)
 
 Technology Stack:
 - Language: Java
