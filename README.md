@@ -96,3 +96,5 @@ The character age feature can then calculate and display the character's current
 - [x] File-based data persistence
 - [x] Character age calculator
 
+## Demo
+[StoryWeaver Demo](https://youtu.be/kL9YU2cn5Cs)
